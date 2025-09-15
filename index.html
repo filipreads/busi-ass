@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podnikatelský Asistent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container flex items-center justify-between">
+                <div class="logo">
+                    <h1>💼 Podnikatelský Asistent</h1>
+                </div>
+                <div class="header-controls flex items-center gap-16">
+                    <button id="themeToggle" class="btn btn--outline">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="container">
+                <div class="nav-tabs flex">
+                    <button class="nav-tab active" data-section="dashboard">📊 Dashboard</button>
+                    <button class="nav-tab" data-section="ideas">💡 Generátor nápadů</button>
+                    <button class="nav-tab" data-section="calculator">💰 Kalkulátor zisku</button>
+                    <button class="nav-tab" data-section="tasks">✅ Plánovač úkolů</button>
+                    <button class="nav-tab" data-section="inspiration">🌟 Inspirace</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section active">
+                    <div class="section-header">
+                        <h2>Dashboard</h2>
+                        <p>Přehled vašich podnikatelských nástrojů</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>💡 Generátor nápadů</h3>
+                                <p>Získejte nové inspirace pro vaše podnikání</p>
+                                <button class="btn btn--primary" data-navigate="ideas">Generovat nápad</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>💰 Kalkulátor zisku</h3>
+                                <p>Spočítejte si marži a ziskovost produktů</p>
+                                <button class="btn btn--primary" data-navigate="calculator">Spočítat zisk</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>✅ Úkoly</h3>
+                                <p>Organizujte si práci a sledujte pokrok</p>
+                                <button class="btn btn--primary" data-navigate="tasks">Spravovat úkoly</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🌟 Motivace</h3>
+                                <p>Čerpejte inspiraci z moudrých slov</p>
+                                <button class="btn btn--primary" data-navigate="inspiration">Zobrazit citáty</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ideas Generator Section -->
+                <section id="ideas" class="section">
+                    <div class="section-header">
+                        <h2>Generátor obchodních nápadů</h2>
+                        <p>Vyberte kategorii a získejte inspiraci pro své podnikání</p>
+                    </div>
+                    
+                    <div class="ideas-controls">
+                        <div class="form-group">
+                            <label class="form-label">Kategorie:</label>
+                            <select id="ideaCategory" class="form-control">
+                                <option value="dropshipping">Dropshipping</option>
+                                <option value="kreativni_sluzby">Kreativní služby</option>
+                                <option value="udrzitelne_produkty">Udržitelné produkty</option>
+                            </select>
+                        </div>
+                        <button id="generateIdea" class="btn btn--primary">Generovat nápad</button>
+                    </div>
+                    
+                    <div id="generatedIdea" class="card hidden">
+                        <div class="card__body">
+                            <h3>💡 Váš nový nápad:</h3>
+                            <p id="ideaText"></p>
+                            <button id="copyIdea" class="btn btn--secondary">Kopírovat do schránky</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profit Calculator Section -->
+                <section id="calculator" class="section">
+                    <div class="section-header">
+                        <h2>Kalkulátor zisku a marže</h2>
+                        <p>Spočítejte si ziskovost vašich produktů</p>
+                    </div>
+                    
+                    <div class="calculator-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Zadejte údaje</h3>
+                                <form id="profitForm">
+                                    <div class="form-group">
+                                        <label class="form-label">Nákupní cena (Kč):</label>
+                                        <input type="number" id="costPrice" class="form-control" min="0" step="0.01" placeholder="např. 150">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Prodejní cena (Kč):</label>
+                                        <input type="number" id="sellPrice" class="form-control" min="0" step="0.01" placeholder="např. 250">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Počet kusů:</label>
+                                        <input type="number" id="quantity" class="form-control" min="1" value="1" placeholder="např. 10">
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn--primary btn--full-width">Spočítat</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Výsledky</h3>
+                                <div id="calculatorResults" class="results-grid">
+                                    <div class="result-item">
+                                        <span class="label">Zisk na kus:</span>
+                                        <span id="profitPerUnit" class="value">-</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span class="label">Celkový zisk:</span>
+                                        <span id="totalProfit" class="value">-</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span class="label">Marže:</span>
+                                        <span id="margin" class="value">-</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span class="label">ROI:</span>
+                                        <span id="roi" class="value">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tasks Section -->
+                <section id="tasks" class="section">
+                    <div class="section-header">
+                        <h2>Plánovač úkolů</h2>
+                        <p>Organizujte si práci a sledujte pokrok</p>
+                    </div>
+                    
+                    <div class="tasks-controls">
+                        <form id="taskForm" class="task-form">
+                            <input type="text" id="taskInput" class="form-control" placeholder="Nový úkol..." maxlength="100">
+                            <select id="taskPriority" class="form-control">
+                                <option value="low">Nízká priorita</option>
+                                <option value="medium" selected>Střední priorita</option>
+                                <option value="high">Vysoká priorita</option>
+                            </select>
+                            <button type="submit" class="btn btn--primary">Přidat</button>
+                        </form>
+                    </div>
+                    
+                    <div class="tasks-lists">
+                        <div class="tasks-column">
+                            <h3>📋 Aktivní úkoly (<span id="activeCount">0</span>)</h3>
+                            <div id="activeTasks" class="tasks-list"></div>
+                        </div>
+                        
+                        <div class="tasks-column">
+                            <h3>✅ Dokončené úkoly (<span id="completedCount">0</span>)</h3>
+                            <div id="completedTasks" class="tasks-list"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-actions">
+                        <button id="clearCompleted" class="btn btn--secondary">Vymazat dokončené</button>
+                        <button id="exportTasks" class="btn btn--outline">Exportovat úkoly</button>
+                    </div>
+                </section>
+
+                <!-- Inspiration Section -->
+                <section id="inspiration" class="section">
+                    <div class="section-header">
+                        <h2>Podnikatelská inspirace</h2>
+                        <p>Motivační citáty pro úspěšné podnikání</p>
+                    </div>
+                    
+                    <div class="inspiration-controls">
+                        <button id="newQuote" class="btn btn--primary">Nový citát</button>
+                        <button id="copyQuote" class="btn btn--secondary">Kopírovat citát</button>
+                    </div>
+                    
+                    <div class="quote-card card">
+                        <div class="card__body">
+                            <blockquote id="currentQuote">
+                                "Úspěch je součet malých denních úsilí opakovaných den za dnem."
+                            </blockquote>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2025 Podnikatelský Asistent. Klávesové zkratky: G - Generátor, C - Kalkulátor, T - Úkoly, I - Inspirace</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal for task export -->
+    <div id="exportModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export úkolů</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Zkopírujte následující text:</p>
+                <textarea id="exportData" class="form-control" readonly rows="10"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="copyExportData" class="btn btn--primary">Kopírovat</button>
+                <button class="modal-close btn btn--secondary">Zavřít</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
